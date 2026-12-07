@@ -1,4 +1,4 @@
-# PRMTE: descarga de medidas del Coordinador Eléctrico Nacional
+# PRMTE: Descarga de medidas del Coordinador Eléctrico Nacional
 
 Script en Python que descarga las medidas de energía cada 15 minutos publicadas en
 [medidas2.coordinador.cl](https://medidas2.coordinador.cl/) para una lista de medidores
@@ -44,10 +44,10 @@ y edítalo con tus medidores y fechas:
 }
 ```
 
-| Campo         | Descripción                                                                 |
-|---------------|-----------------------------------------------------------------------------|
-| `start_month` | Primer mes a descargar, formato `YYYY-MM`.                                  |
-| `end_month`   | Último mes a descargar, formato `YYYY-MM` (se incluye).                     |
+| Campo           | Descripción                                                                             |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| `start_month` | Primer mes a descargar, formato `YYYY-MM`.                                             |
+| `end_month`   | Último mes a descargar, formato `YYYY-MM` (se incluye).                               |
 | `meters`      | Lista de identificadores de "Punto de Medida", escritos tal como aparecen en la página. |
 
 - El rango puede ser de un solo mes (`start_month` igual a `end_month`) o de varios años.
@@ -64,11 +64,11 @@ python prmte.py otro_settings.json       # usa otro archivo de configuración
 python prmte.py --output datos --workers 5
 ```
 
-| Opción          | Por defecto | Descripción                          |
-|-----------------|-------------|--------------------------------------|
-| `settings`      | `settings.json` junto al script | Archivo de configuración. |
-| `--output DIR`  | `output`    | Carpeta donde se guarda el CSV.      |
-| `--workers N`   | `3`         | Consultas simultáneas a la API.      |
+| Opción          | Por defecto                       | Descripción                     |
+| ---------------- | --------------------------------- | -------------------------------- |
+| `settings`     | `settings.json` junto al script | Archivo de configuración.       |
+| `--output DIR` | `output`                        | Carpeta donde se guarda el CSV.  |
+| `--workers N`  | `3`                             | Consultas simultáneas a la API. |
 
 Al terminar, el script espera a que se presione Enter, para que la ventana no se cierre
 si se ejecuta con doble clic.
@@ -88,11 +88,11 @@ si se ejecuta con doble clic.
 
 En consola se informa el estado de cada consulta:
 
-| Estado    | Significado                                          |
-|-----------|------------------------------------------------------|
-| `OK`      | Mes descargado e incluido en el CSV.                 |
-| `NO DATA` | La API no devolvió medidas para ese mes.             |
-| `ERROR`   | La consulta falló; se muestra el motivo.             |
+| Estado      | Significado                               |
+| ----------- | ----------------------------------------- |
+| `OK`      | Mes descargado e incluido en el CSV.      |
+| `NO DATA` | La API no devolvió medidas para ese mes. |
+| `ERROR`   | La consulta falló; se muestra el motivo. |
 
 El código de salida es `1` si alguna consulta terminó en `ERROR` y `0` en caso contrario.
 
@@ -104,18 +104,18 @@ El código de salida es `1` si alguna consulta terminó en `ERROR` y `0` en caso
 - Una fila por intervalo de 15 minutos.
 - Los encabezados están en español, igual que la exportación de la página web:
 
-| Columna | Contenido |
-|---------|-----------|
-| `Año`, `Mes`, `Día` | Fecha local del intervalo. |
-| `Hora UTC`, `Hora Local` | Hora del intervalo en UTC y en hora local. |
-| `Inicio Intervalo`, `Fin Intervalo` | Minuto de inicio y de fin (0, 15, 30, 45). |
-| `Punto de Medida` | Identificador del medidor. |
-| `Coordinado` | Empresa coordinada. |
-| `Serie Medidor` | Número de serie del medidor. |
-| `Subestacion` | Subestación. |
-| `Fecha Ultima Lectura` | Hasta cuándo hay datos del medidor. |
-| `Principal` | `Sí` / `No`, si es el medidor principal. |
-| 4 canales | Retiro e inyección de energía activa (kWh) y reactiva (kVArh). |
+| Columna                                 | Contenido                                                        |
+| --------------------------------------- | ---------------------------------------------------------------- |
+| `Año`, `Mes`, `Día`             | Fecha local del intervalo.                                       |
+| `Hora UTC`, `Hora Local`            | Hora del intervalo en UTC y en hora local.                       |
+| `Inicio Intervalo`, `Fin Intervalo` | Minuto de inicio y de fin (0, 15, 30, 45).                       |
+| `Punto de Medida`                     | Identificador del medidor.                                       |
+| `Coordinado`                          | Empresa coordinada.                                              |
+| `Serie Medidor`                       | Número de serie del medidor.                                    |
+| `Subestacion`                         | Subestación.                                                    |
+| `Fecha Ultima Lectura`                | Hasta cuándo hay datos del medidor.                             |
+| `Principal`                           | `Sí` / `No`, si es el medidor principal.                    |
+| 4 canales                               | Retiro e inyección de energía activa (kWh) y reactiva (kVArh). |
 
 Si ninguna consulta devuelve datos, no se crea archivo.
 
