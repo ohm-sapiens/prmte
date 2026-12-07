@@ -129,3 +129,7 @@ Si ninguna consulta devuelve datos, no se crea archivo.
   cambiar sin aviso.
 - No subas mucho `--workers` para no saturar el servicio, y revisa los términos de uso de los
   datos del Coordinador Eléctrico Nacional.
+
+## Licencia
+
+[MIT](LICENSE)
