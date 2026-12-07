@@ -1,0 +1,8 @@
+{
+  "start_month": "2026-01",
+  "end_month": "2026-03",
+  "meters": [
+    "CHIMBOZO_220_J1_ESC",
+    "COLOSO_220_J1_ESC"
+  ]
+}
